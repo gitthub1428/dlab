@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Devnandan Laboratory | Trusted Pathology & Diagnostics</title>
+    <meta name="description"
+        content="Devnandan Laboratory — NABL accredited pathology lab offering accurate blood tests, biopsies, culture, and diagnostic services. Home collection available." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+
+    <!-- Three.js for particle background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ══════════  LOADER  ══════════ -->
+    <div id="loader">
+        <div class="loader-cross">
+            <div class="cross-h"></div>
+            <div class="cross-v"></div>
+        </div>
+        <div class="loader-pulse-rings">
+            <div class="pr pr-1"></div>
+            <div class="pr pr-2"></div>
+            <div class="pr pr-3"></div>
+        </div>
+        <div class="loader-name">DEVNANDAN</div>
+        <div class="loader-sub">LABORATORY</div>
+        <div class="loader-bar-wrap">
+            <div id="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- ══════════  SCROLL PROGRESS  ══════════ -->
+    <div id="scroll-progress"></div>
+
+    <!-- ══════════  CURSOR  ══════════ -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- ══════════  3D CANVAS  ══════════ -->
+    <div id="canvas-container"></div>
+
+    <!-- ══════════  NAVBAR  ══════════ -->
+    <nav id="navbar">
+        <a class="logo" href="#hero">
+            <div class="logo-icon">
+                <span class="logo-cross-h"></span>
+                <span class="logo-cross-v"></span>
+            </div>
+            <div class="logo-text">
+                Devnandan <span>Laboratory</span>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#hero" class="nav-link">Home</a></li>
+            <li><a href="#services" class="nav-link">Services</a></li>
+            <li><a href="#packages" class="nav-link">Packages</a></li>
+            <li><a href="#why-us" class="nav-link">Why Us</a></li>
+            <li><a href="#team" class="nav-link">Our Team</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <a href="tel:+919999000000" class="btn btn-call">
+                <span class="call-icon">📞</span> Call Us
+            </a>
+            <button class="btn btn-primary nav-cta magnetic" data-strength="30">
+                Book a Test
+            </button>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-nav">
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#why-us">Why Us</a></li>
+            <li><a href="#team">Our Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="tel:+919999000000" class="btn btn-primary" style="margin:1.5rem 5%;display:inline-flex;width:auto">📞
+            Call Now</a>
+    </div>
+
+    <!-- ══════════  MAIN  ══════════ -->
+    <main>
+
+        <!-- ──────── HERO ──────── -->
+        <section id="hero">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    NABL Accredited &nbsp;·&nbsp; ISO 15189:2022
+                </div>
+                <h1 class="hero-title">
+                    <span class="line l1">Accurate</span>
+                    <span class="line l2">Diagnostics.</span>
+                    <span class="line l3 accent-line">Trusted Care.</span>
+                </h1>
+                <p class="hero-sub">
+                    Devnandan Laboratory delivers precise, reliable pathology reports powered by
+                    state-of-the-art analysers and a team of experienced pathologists —
+                    because every result matters.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary magnetic" data-strength="35" id="btn-book-hero">
+                        <span>Book a Home Collection</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                    <button class="btn btn-outline-white magnetic" data-strength="25" id="btn-tests">
+                        View All Tests
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="hstat">
+                        <strong>50,000+</strong>
+                        <span>Tests Annually</span>
+                    </div>
+                    <div class="hstat-div"></div>
+                    <div class="hstat">
+                        <strong>24 Hrs</strong>
+                        <span>Report Delivery</span>
+                    </div>
+                    <div class="hstat-div"></div>
+                    <div class="hstat">
+                        <strong>15+</strong>
+                        <span>Years of Trust</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-card-visual">
+                    <div class="hv-card hv-card-1">
+                        <div class="hv-icon">🩸</div>
+                        <div>
+                            <strong>CBC Report Ready</strong>
+                            <span>in 4-6 Hours</span>
+                        </div>
+                    </div>
+                    <div class="hv-card hv-card-2">
+                        <div class="hv-icon">🔬</div>
+                        <div>
+                            <strong>Biopsy &amp; Histopathology</strong>
+                            <span>Specialist Review</span>
+                        </div>
+                    </div>
+                    <div class="hv-card hv-card-3">
+                        <div class="hv-icon">🏠</div>
+                        <div>
+                            <strong>Home Collection</strong>
+                            <span>Free above ₹499</span>
+                        </div>
+                    </div>
+                    <div class="hv-lab-bg">
+                        <div class="tube tube-1"></div>
+                        <div class="tube tube-2"></div>
+                        <div class="tube tube-3"></div>
+                        <div class="tube tube-4"></div>
+                        <div class="microscope-circle"></div>
+                    </div>
+                    <div class="hv-badge-accred">
+                        <div class="accred-icon">✓</div>
+                        <div>
+                            <strong>NABL Certified</strong>
+                            <span>Quality Assured</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-scroll-hint">
+                <div class="scroll-mouse">
+                    <div class="scroll-dot"></div>
+                </div>
+                <span>Scroll down</span>
+            </div>
+        </section>
+
+        <!-- ──────── MARQUEE ──────── -->
+        <div class="marquee-wrap" aria-hidden="true">
+            <div class="marquee-inner">
+                <span>Complete Blood Count</span><span class="sep">◆</span>
+                <span>Lipid Profile</span><span class="sep">◆</span>
+                <span>Liver Function Test</span><span class="sep">◆</span>
+                <span>Thyroid Profile</span><span class="sep">◆</span>
+                <span>Kidney Function Test</span><span class="sep">◆</span>
+                <span>HbA1c</span><span class="sep">◆</span>
+                <span>Urine Routine</span><span class="sep">◆</span>
+                <span>Dengue NS1 Ag</span><span class="sep">◆</span>
+                <span>Culture &amp; Sensitivity</span><span class="sep">◆</span>
+                <span>COVID-19 Tests</span><span class="sep">◆</span>
+                <span>Histopathology</span><span class="sep">◆</span>
+                <span>Vitamin D &amp; B12</span><span class="sep">◆</span>
+                <span>Complete Blood Count</span><span class="sep">◆</span>
+                <span>Lipid Profile</span><span class="sep">◆</span>
+                <span>Liver Function Test</span><span class="sep">◆</span>
+                <span>Thyroid Profile</span><span class="sep">◆</span>
+                <span>Kidney Function Test</span><span class="sep">◆</span>
+                <span>HbA1c</span><span class="sep">◆</span>
+                <span>Urine Routine</span><span class="sep">◆</span>
+                <span>Dengue NS1 Ag</span><span class="sep">◆</span>
+                <span>Culture &amp; Sensitivity</span><span class="sep">◆</span>
+                <span>COVID-19 Tests</span><span class="sep">◆</span>
+                <span>Histopathology</span><span class="sep">◆</span>
+                <span>Vitamin D &amp; B12</span><span class="sep">◆</span>
+            </div>
+        </div>
+
+        <!-- ──────── SERVICES ──────── -->
+        <section id="services" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">What We Offer</div>
+                    <h2 class="section-title">Our Diagnostic Services</h2>
+                    <p class="section-sub">We offer a comprehensive range of pathology tests performed on advanced
+                        automated analysers, reviewed by expert pathologists.</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card" data-delay="0">
+                        <div class="svc-top">
+                            <div class="svc-icon-wrap svc-red">🩸</div>
+                            <div class="svc-tag">Most Popular</div>
+                        </div>
+                        <h3>Haematology</h3>
+                        <p>CBC, ESR, Peripheral Blood Smear, Haemoglobin, RBC Indices and complete blood workup.</p>
+                        <ul class="svc-list">
+                            <li>Complete Blood Count (CBC)</li>
+                            <li>ESR (Erythrocyte Sedimentation Rate)</li>
+                            <li>Peripheral Blood Film</li>
+                            <li>Reticulocyte Count</li>
+                        </ul>
+                        <button class="btn btn-svc magnetic" data-strength="20">View All Tests →</button>
+                    </div>
+
+                    <div class="service-card" data-delay="0.1">
+                        <div class="svc-top">
+                            <div class="svc-icon-wrap svc-blue">🧪</div>
+                        </div>
+                        <h3>Biochemistry</h3>
+                        <p>Metabolic panels, organ function tests, electrolytes, enzymes and hormone assays.</p>
+                        <ul class="svc-list">
+                            <li>Liver Function Test (LFT)</li>
+                            <li>Kidney Function Test (KFT)</li>
+                            <li>Lipid Profile</li>
+                            <li>Thyroid Profile (T3, T4, TSH)</li>
+                        </ul>
+                        <button class="btn btn-svc magnetic" data-strength="20">View All Tests →</button>
+                    </div>
+
+                    <div class="service-card" data-delay="0.2">
+                        <div class="svc-top">
+                            <div class="svc-icon-wrap svc-teal">🔬</div>
+                        </div>
+                        <h3>Histopathology</h3>
+                        <p>Tissue biopsy examination, cytology, FNAC, and cancer screening with expert pathologist
+                            review.</p>
+                        <ul class="svc-list">
+                            <li>Trucut Biopsy</li>
+                            <li>Fine Needle Aspiration Cytology</li>
+                            <li>IHC (Immunohistochemistry)</li>
+                            <li>Pap Smear</li>
+                        </ul>
+                        <button class="btn btn-svc magnetic" data-strength="20">View All Tests →</button>
+                    </div>
+
+                    <div class="service-card" data-delay="0.3">
+                        <div class="svc-top">
+                            <div class="svc-icon-wrap svc-gold">🧫</div>
+                        </div>
+                        <h3>Microbiology</h3>
+                        <p>Culture &amp; sensitivity, infection markers, parasitology and antimicrobial susceptibility
+                            testing.</p>
+                        <ul class="svc-list">
+                            <li>Urine Culture &amp; Sensitivity</li>
+                            <li>Blood Culture</li>
+                            <li>Throat Swab Culture</li>
+                            <li>Stool Microscopy</li>
+                        </ul>
+                        <button class="btn btn-svc magnetic" data-strength="20">View All Tests →</button>
+                    </div>
+
+                    <div class="service-card" data-delay="0.4">
+                        <div class="svc-top">
+                            <div class="svc-icon-wrap svc-purple">💉</div>
+                        </div>
+                        <h3>Serology &amp; Immunology</h3>
+                        <p>Infectious disease markers, autoimmune panels, allergy testing and rapid antigen tests.</p>
+                        <ul class="svc-list">
+                            <li>Dengue NS1 &amp; IgM/IgG</li>
+                            <li>Widal Test</li>
+                            <li>RA Factor, CRP, ANA</li>
+                            <li>HIV, HBsAg, HCV</li>
+                        </ul>
+                        <button class="btn btn-svc magnetic" data-strength="20">View All Tests →</button>
+                    </div>
+
+                    <div class="service-card" data-delay="0.5">
+                        <div class="svc-top">
+                            <div class="svc-icon-wrap svc-green">🏃</div>
+                        </div>
+                        <h3>Home Collection</h3>
+                        <p>Trained phlebotomists visit your home at your preferred time. Safe, hygienic and hassle-free.
+                        </p>
+                        <ul class="svc-list">
+                            <li>Free above ₹499 in city limits</li>
+                            <li>Early morning slots available</li>
+                            <li>Trained &amp; certified staff</li>
+                            <li>Digital reports in 24 hrs</li>
+                        </ul>
+                        <button class="btn btn-svc magnetic" data-strength="20">Book Now →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ──────── STATS STRIP ──────── -->
+        <div class="stats-strip">
+            <div class="container stats-strip-inner">
+                <div class="sstrip-item">
+                    <div class="sstrip-num" data-target="50000" data-suffix="+">0</div>
+                    <div class="sstrip-label">Tests Per Year</div>
+                </div>
+                <div class="sstrip-divider"></div>
+                <div class="sstrip-item">
+                    <div class="sstrip-num" data-target="15" data-suffix=" Yrs">0</div>
+                    <div class="sstrip-label">Of Experience</div>
+                </div>
+                <div class="sstrip-divider"></div>
+                <div class="sstrip-item">
+                    <div class="sstrip-num" data-target="200" data-suffix="+">0</div>
+                    <div class="sstrip-label">Tests Available</div>
+                </div>
+                <div class="sstrip-divider"></div>
+                <div class="sstrip-item">
+                    <div class="sstrip-num" data-target="99" data-suffix="%">0</div>
+                    <div class="sstrip-label">Accuracy Rate</div>
+                </div>
+                <div class="sstrip-divider"></div>
+                <div class="sstrip-item">
+                    <div class="sstrip-num" data-target="5" data-suffix="K+">0</div>
+                    <div class="sstrip-label">Happy Patients / Mo</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ──────── HEALTH PACKAGES ──────── -->
+        <section id="packages" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">Special Offers</div>
+                    <h2 class="section-title">Health Checkup Packages</h2>
+                    <p class="section-sub">Comprehensive health panels at affordable prices — because preventive care
+                        matters.</p>
+                </div>
+
+                <div class="packages-grid">
+                    <div class="pkg-card" data-delay="0">
+                        <div class="pkg-badge">Basic</div>
+                        <div class="pkg-price">
+                            <span class="pkg-currency">₹</span>
+                            <span class="pkg-amount">599</span>
+                        </div>
+                        <div class="pkg-name">Essential Health</div>
+                        <div class="pkg-desc">Perfect for a quick annual checkup</div>
+                        <ul class="pkg-tests">
+                            <li>✓ Complete Blood Count</li>
+                            <li>✓ Blood Sugar (Fasting)</li>
+                            <li>✓ Urine Routine</li>
+                            <li>✓ ESR</li>
+                            <li>✓ Digital Report in 24 hrs</li>
+                        </ul>
+                        <button class="btn btn-pkg-outline magnetic" data-strength="20">Book Package</button>
+                    </div>
+
+                    <div class="pkg-card pkg-featured" data-delay="0.15">
+                        <div class="pkg-badge featured-badge">Most Popular</div>
+                        <div class="pkg-price">
+                            <span class="pkg-currency">₹</span>
+                            <span class="pkg-amount">1,299</span>
+                        </div>
+                        <div class="pkg-name">Comprehensive Health</div>
+                        <div class="pkg-desc">Full-body screening, ideal for adults 30+</div>
+                        <ul class="pkg-tests">
+                            <li>✓ CBC + ESR + Blood Group</li>
+                            <li>✓ Liver Function Test (LFT)</li>
+                            <li>✓ Kidney Function Test (KFT)</li>
+                            <li>✓ Lipid Profile (Full)</li>
+                            <li>✓ Fasting Blood Glucose</li>
+                            <li>✓ Thyroid (TSH)</li>
+                            <li>✓ Urine Routine &amp; Microscopy</li>
+                            <li>✓ Free Home Collection</li>
+                        </ul>
+                        <button class="btn btn-primary magnetic" data-strength="25">Book Package</button>
+                    </div>
+
+                    <div class="pkg-card" data-delay="0.3">
+                        <div class="pkg-badge">Diabetes Care</div>
+                        <div class="pkg-price">
+                            <span class="pkg-currency">₹</span>
+                            <span class="pkg-amount">999</span>
+                        </div>
+                        <div class="pkg-name">Diabetes Monitor</div>
+                        <div class="pkg-desc">For diabetics — monitor and manage</div>
+                        <ul class="pkg-tests">
+                            <li>✓ HbA1c (Glycated Haemoglobin)</li>
+                            <li>✓ Fasting &amp; PP Blood Sugar</li>
+                            <li>✓ Kidney Function Test</li>
+                            <li>✓ Urine Microalbumin</li>
+                            <li>✓ Lipid Profile</li>
+                            <li>✓ Digital Report in 12 hrs</li>
+                        </ul>
+                        <button class="btn btn-pkg-outline magnetic" data-strength="20">Book Package</button>
+                    </div>
+
+                    <div class="pkg-card" data-delay="0.45">
+                        <div class="pkg-badge">Cardiac</div>
+                        <div class="pkg-price">
+                            <span class="pkg-currency">₹</span>
+                            <span class="pkg-amount">1,599</span>
+                        </div>
+                        <div class="pkg-name">Cardiac Risk Profile</div>
+                        <div class="pkg-desc">Know your heart health in detail</div>
+                        <ul class="pkg-tests">
+                            <li>✓ Lipid Profile (Full)</li>
+                            <li>✓ hs-CRP (High Sensitivity)</li>
+                            <li>✓ Homocysteine</li>
+                            <li>✓ CBC + ECG correlation</li>
+                            <li>✓ Blood Sugar (Fasting)</li>
+                            <li>✓ Free Home Collection</li>
+                        </ul>
+                        <button class="btn btn-pkg-outline magnetic" data-strength="20">Book Package</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ──────── WHY CHOOSE US ──────── -->
+        <section id="why-us" class="section">
+            <div class="container">
+                <div class="why-grid">
+                    <div class="why-left">
+                        <div class="section-label">Why Choose Us</div>
+                        <h2 class="section-title">Where Your Health<br>Is Our Priority</h2>
+                        <p class="section-sub">For over 15 years, Devnandan Laboratory has been the trusted partner for
+                            patients and doctors across the region — delivering accurate, timely diagnostic reports
+                            every single day.</p>
+                        <button class="btn btn-primary magnetic" data-strength="30" style="margin-top:0.5rem">Learn More
+                            About Us</button>
+                    </div>
+                    <div class="why-right">
+                        <div class="why-item" data-delay="0">
+                            <div class="why-icon why-icon-blue">🏆</div>
+                            <div>
+                                <h4>NABL Accredited Lab</h4>
+                                <p>Certified under ISO 15189:2022 — the gold standard in medical laboratory quality and
+                                    competence.</p>
+                            </div>
+                        </div>
+                        <div class="why-item" data-delay="0.1">
+                            <div class="why-icon why-icon-teal">⚡</div>
+                            <div>
+                                <h4>Fast Turnaround Time</h4>
+                                <p>Most routine reports ready within 4–6 hours. Emergency reports delivered even faster
+                                    with priority screening.</p>
+                            </div>
+                        </div>
+                        <div class="why-item" data-delay="0.2">
+                            <div class="why-icon why-icon-gold">🏠</div>
+                            <div>
+                                <h4>Home Collection Service</h4>
+                                <p>Phlebotomists visit your home at a time that suits you. Free collection available
+                                    above ₹499 within city limits.</p>
+                            </div>
+                        </div>
+                        <div class="why-item" data-delay="0.3">
+                            <div class="why-icon why-icon-red">📊</div>
+                            <div>
+                                <h4>Digital Reports Instantly</h4>
+                                <p>WhatsApp and email delivery of reports with reference ranges, doctor notes, and a
+                                    clean, readable format.</p>
+                            </div>
+                        </div>
+                        <div class="why-item" data-delay="0.4">
+                            <div class="why-icon why-icon-purple">🤝</div>
+                            <div>
+                                <h4>Doctor-Referred &amp; Trusted</h4>
+                                <p>Preferred by 200+ local physicians and specialists who rely on us for accurate,
+                                    reproducible results.</p>
+                            </div>
+                        </div>
+                        <div class="why-item" data-delay="0.5">
+                            <div class="why-icon why-icon-green">🔒</div>
+                            <div>
+                                <h4>100% Confidential</h4>
+                                <p>Patient data and reports are stored securely and shared only with the authorised
+                                    patient or their physician.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ──────── TEAM ──────── -->
+        <section id="team" class="section section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">Our Experts</div>
+                    <h2 class="section-title">Meet Our Pathologists</h2>
+                    <p class="section-sub">Our licensed, board-certified pathologists ensure every report is reviewed
+                        for clinical accuracy and patient safety.</p>
+                </div>
+                <div class="team-grid">
+
+                    <div class="team-card" data-delay="0">
+                        <div class="team-img-wrap">
+                            <div class="team-img team-avatar-1"></div>
+                            <div class="team-hover-overlay">
+                                <div class="team-hover-btns">
+                                    <a href="#" class="tlink">Scholar</a>
+                                    <a href="#" class="tlink">Profile</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-body">
+                            <h3>Dr. Ramesh Devnandan</h3>
+                            <span class="team-designation">MD Pathology · Founder &amp; Director</span>
+                            <p>30+ years of experience in anatomical &amp; clinical pathology. Trained at KEM Hospital,
+                                Mumbai.</p>
+                            <div class="team-quals">
+                                <span>MBBS</span><span>MD Path.</span><span>FIAP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card" data-delay="0.12">
+                        <div class="team-img-wrap">
+                            <div class="team-img team-avatar-2"></div>
+                            <div class="team-hover-overlay">
+                                <div class="team-hover-btns">
+                                    <a href="#" class="tlink">Scholar</a>
+                                    <a href="#" class="tlink">Profile</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-body">
+                            <h3>Dr. Priya Sharma</h3>
+                            <span class="team-designation">MD Pathology · Senior Pathologist</span>
+                            <p>Specialist in histopathology &amp; cytology, with particular expertise in cancer
+                                diagnosis and FNAC.</p>
+                            <div class="team-quals">
+                                <span>MBBS</span><span>MD Path.</span><span>DNB</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card" data-delay="0.24">
+                        <div class="team-img-wrap">
+                            <div class="team-img team-avatar-3"></div>
+                            <div class="team-hover-overlay">
+                                <div class="team-hover-btns">
+                                    <a href="#" class="tlink">Scholar</a>
+                                    <a href="#" class="tlink">Profile</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-body">
+                            <h3>Dr. Ankit Verma</h3>
+                            <span class="team-designation">MD Microbiology · Microbiologist</span>
+                            <p>Expert in clinical microbiology, culture &amp; sensitivity, and antimicrobial resistance
+                                profiling.</p>
+                            <div class="team-quals">
+                                <span>MBBS</span><span>MD Micro.</span><span>MSc</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ──────── TESTIMONIALS ──────── -->
+        <section id="testimonials" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-label">Patient Feedback</div>
+                    <h2 class="section-title">What Our Patients Say</h2>
+                </div>
+                <div class="testimonials-grid">
+
+                    <div class="testi-card" data-delay="0">
+                        <div class="testi-stars">★★★★★</div>
+                        <p class="testi-text">"Reports were ready within 5 hours and sent directly on WhatsApp. The home
+                            collection team was very professional. Highly recommended!"</p>
+                        <div class="testi-author">
+                            <div class="testi-avatar testi-av-1"></div>
+                            <div>
+                                <strong>Sunita Agarwal</strong>
+                                <span>Patient, Hypertension Follow-up</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testi-card" data-delay="0.12">
+                        <div class="testi-stars">★★★★★</div>
+                        <p class="testi-text">"Best pathology lab in the area — very affordable diabetes package and the
+                            report was clean with proper reference ranges. Doctor was impressed too."</p>
+                        <div class="testi-author">
+                            <div class="testi-avatar testi-av-2"></div>
+                            <div>
+                                <strong>Manoj Tiwari</strong>
+                                <span>Patient, Diabetes Monitoring</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testi-card" data-delay="0.24">
+                        <div class="testi-stars">★★★★★</div>
+                        <p class="testi-text">"Was very nervous about my biopsy report. Dr. Priya personally called to
+                            explain the findings. That personal touch means everything."</p>
+                        <div class="testi-author">
+                            <div class="testi-avatar testi-av-3"></div>
+                            <div>
+                                <strong>Kavitha Nair</strong>
+                                <span>Patient, Histopathology</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ──────── CONTACT ──────── -->
+        <section id="contact" class="section section-alt">
+            <div class="container contact-layout">
+                <div class="contact-info">
+                    <div class="section-label">Get In Touch</div>
+                    <h2 class="section-title">Visit or Contact Us</h2>
+                    <p class="section-sub">Walk in anytime during working hours — no appointment needed for most routine
+                        tests.</p>
+
+                    <div class="contact-cards">
+                        <div class="contact-card">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <strong>Address</strong>
+                                <span>12, Medical Complex, Station Road,<br>Your City — 411001</span>
+                            </div>
+                        </div>
+                        <div class="contact-card">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <strong>Phone</strong>
+                                <a href="tel:+919999000000">+91 99990 00000</a><br>
+                                <a href="tel:+919999000001">+91 99990 00001</a>
+                            </div>
+                        </div>
+                        <div class="contact-card">
+                            <div class="contact-icon">📧</div>
+                            <div>
+                                <strong>Email</strong>
+                                <a href="mailto:info@devnandanlab.in">info@devnandanlab.in</a>
+                            </div>
+                        </div>
+                        <div class="contact-card">
+                            <div class="contact-icon">🕐</div>
+                            <div>
+                                <strong>Working Hours</strong>
+                                <span>Mon–Sat: 7:00 AM – 8:00 PM</span><br>
+                                <span>Sunday: 8:00 AM – 1:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrap">
+                    <form class="contact-form" id="contact-form" novalidate>
+                        <h3>Send Us a Message</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cf-name">Full Name</label>
+                                <input type="text" id="cf-name" name="name" placeholder="Your name" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="cf-phone">Phone</label>
+                                <input type="tel" id="cf-phone" name="phone" placeholder="+91 XXXXX XXXXX" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cf-subject">I am enquiring about…</label>
+                            <select id="cf-subject" name="subject">
+                                <option value="">Select test/service…</option>
+                                <option>Blood Test / CBC</option>
+                                <option>Health Package</option>
+                                <option>Histopathology / Biopsy</option>
+                                <option>Home Collection</option>
+                                <option>Report Query</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cf-message">Message</label>
+                            <textarea id="cf-message" name="message" rows="4" placeholder="Tell us how we can help…"
+                                required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-full magnetic" data-strength="15"
+                            id="btn-submit">
+                            <span class="btn-text">Send Message</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                        <div class="form-success" id="form-success">
+                            ✅ Thank you! We'll get back to you within a few hours.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ══════════  FOOTER  ══════════ -->
+    <footer id="footer">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <span class="f-cross">✚</span> Devnandan <span class="f-highlight">Laboratory</span>
+                </div>
+                <p>NABL Accredited Pathology &amp; Diagnostics Centre since 2009. Trusted by patients and physicians
+                    alike for accurate, timely results.</p>
+                <div class="footer-badges">
+                    <div class="fbadge">NABL</div>
+                    <div class="fbadge">ISO 15189</div>
+                    <div class="fbadge">CAP Listed</div>
+                </div>
+            </div>
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <a href="#">Haematology</a>
+                    <a href="#">Biochemistry</a>
+                    <a href="#">Histopathology</a>
+                    <a href="#">Microbiology</a>
+                    <a href="#">Serology</a>
+                    <a href="#">Home Collection</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Packages</h4>
+                    <a href="#">Essential Health</a>
+                    <a href="#">Comprehensive Health</a>
+                    <a href="#">Diabetes Monitor</a>
+                    <a href="#">Cardiac Risk Profile</a>
+                    <a href="#">Women's Health</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="#">Download Report</a>
+                    <a href="#">Refer a Patient</a>
+                    <a href="#">For Doctors</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Devnandan Laboratory. All Rights Reserved.</p>
+            <p class="footer-tagline">Accuracy you can trust. Care you can feel.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
